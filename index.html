@@ -44,6 +44,8 @@ function start(i,state){
  S={i,t:0,clk:0,state:state||'intro',score:0,combo:0,hearts:L.hearts,slot:0,tray:[],tiles:[],
   shelves:L.shelves.map(s=>({...s})),cx:400,tx:null,keys:{},spawn:0,parts:[],fl:[],shake:0,flash:0,msg:''};
 }
+function floater(x,y,t,col){S.fl.push({x,y,t,col,life:0.9})}
+function puff(x,y,col,n=10){for(let k=0;k<n;k++)S.parts.push({x,y,vx:(Math.random()-.5)*220,vy:(Math.random()-.5)*220,life:0.6,col})}
 </script>
 </body>
 </html>
