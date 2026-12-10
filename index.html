@@ -22,6 +22,11 @@ const C=document.getElementById('c'),g=C.getContext('2d'),W=800,H=520,HY=440,TOP
 const FREQ={C:261.6,D:293.7,E:329.6,F:349.2,G:392,A:440,B:493.9};
 const COL={C:'#ef5350',D:'#ff9d3d',E:'#f6d33c',F:'#6fcf5a',G:'#2fc4b0',A:'#4a90f0',B:'#a66cf0'};
 const NOTES=Object.keys(FREQ);
+const levels=[
+ {name:'Level 1: Practice Room',bpm:100,hearts:5,disc:0.07,limit:0,shelves:[],
+  mel:[['C','E'],['D','F'],['E','G'],['C','G'],['F','A']],
+  intro:'Tiles fall in time with the beat. Press Space (or click) when a tile is over your catcher to grab it. Catch the two notes shown in the highlighted chord to build it. Avoid red discord tiles.'}
+];
 </script>
 </body>
 </html>
