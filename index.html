@@ -17,5 +17,11 @@ p{margin:0;font-size:13px;opacity:.8;text-align:center;padding:0 8px}
 <body>
 <canvas id="c" width="800" height="520"></canvas>
 <p>Move: mouse / A D / arrows · Space or click = catch a tile on the beat · X = dump tray · R = restart</p>
+<script>
+const C=document.getElementById('c'),g=C.getContext('2d'),W=800,H=520,HY=440,TOP=90;
+const FREQ={C:261.6,D:293.7,E:329.6,F:349.2,G:392,A:440,B:493.9};
+const COL={C:'#ef5350',D:'#ff9d3d',E:'#f6d33c',F:'#6fcf5a',G:'#2fc4b0',A:'#4a90f0',B:'#a66cf0'};
+const NOTES=Object.keys(FREQ);
+</script>
 </body>
 </html>
