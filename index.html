@@ -198,6 +198,27 @@ function advance(){
  else if(S.state==='win')start(0);
  else if(S.state==='lose')start(S.i,'play');
 }
+addEventListener('keydown',e=>{
+ const k=e.key.toLowerCase();
+ if(k===' '){e.preventDefault();if(!e.repeat){if(S.state==='play')doCatch();else advance()}}
+ else if(k==='x'){S.tray=[];S.combo=0}
+ else if(k==='enter')advance();
+ else if(k==='r')start(S.i,'play');
+ else{S.keys[k]=true;if(k.startsWith('arrow'))e.preventDefault()}
+});
+addEventListener('keyup',e=>{S.keys[e.key.toLowerCase()]=false});
+function pos(e){const r=C.getBoundingClientRect();return{x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height}}
+C.addEventListener('pointermove',e=>{if(S.state==='play')S.tx=pos(e).x});
+C.addEventListener('pointerdown',e=>{
+ const p=pos(e);
+ if(S.state!=='play'){advance();return}
+ if(p.y>=484&&p.y<=514){
+  if(p.x>=20&&p.x<=170){S.tray=[];S.combo=0}
+  else if(p.x>=180&&p.x<=330)start(S.i,'play');
+  return;
+ }
+ S.tx=p.x;S.cx=Math.max(45,Math.min(755,p.x));doCatch();
+});
 </script>
 </body>
 </html>
