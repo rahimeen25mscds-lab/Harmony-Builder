@@ -191,6 +191,13 @@ function overlay(){
  g.font='16px Georgia';wrap(sub,W/2,245,580,24);
  g.fillStyle='#ffd34d';g.fillText(act,W/2,380);
 }
+function advance(){
+ AC&&AC.state==='suspended'&&AC.resume();
+ if(S.state==='intro')S.state='play';
+ else if(S.state==='clear'){const sc=S.score;start(S.i+1);S.score=sc}
+ else if(S.state==='win')start(0);
+ else if(S.state==='lose')start(S.i,'play');
+}
 </script>
 </body>
 </html>
