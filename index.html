@@ -32,6 +32,13 @@ const levels=[
   mel:[['C','E'],['E','G'],['D','B'],['F','A'],['G','B'],['C','G'],['A','E'],['D','F']],
   intro:'Moving stage shelves swallow tiles that hit them, and the countdown is running. Build all 8 chords before time runs out. Pressing X dumps a wrong first tile for free.'}
 ];
+let L,S,AC;
+function tone(f,d=0.3,type='sine',v=0.15){
+ try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+ const o=AC.createOscillator(),gn=AC.createGain();o.type=type;o.frequency.value=f;
+ gn.gain.setValueAtTime(v,AC.currentTime);gn.gain.exponentialRampToValueAtTime(0.001,AC.currentTime+d);
+ o.connect(gn);gn.connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}
+}
 </script>
 </body>
 </html>
