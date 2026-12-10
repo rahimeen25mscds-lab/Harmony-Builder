@@ -84,6 +84,23 @@ function doCatch(){
  }
 }
 function checkLose(){if(S.hearts<=0&&S.state==='play'){S.state='lose';S.msg='Out of hearts. The chord fell apart.'}}
+function update(dt){
+ S.clk+=dt;S.shake=Math.max(0,S.shake-dt);S.flash=Math.max(0,S.flash-dt);
+ for(const p of S.parts){p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt}
+ S.parts=S.parts.filter(p=>p.life>0);
+ for(const f of S.fl){f.life-=dt;f.y-=25*dt}
+ S.fl=S.fl.filter(f=>f.life>0);
+ if(S.state!=='play')return;
+ S.t+=dt;
+ const B=60/L.bpm,v=(HY-TOP)/(2*B);
+ S.spawn-=dt;
+ while(S.spawn<=0){spawn();S.spawn+=B}
+ const k=S.keys;
+ if(k.a||k.arrowleft){S.cx-=520*dt;S.tx=null}
+ if(k.d||k.arrowright){S.cx+=520*dt;S.tx=null}
+ if(S.tx!==null){const d=S.tx-S.cx;S.cx+=Math.sign(d)*Math.min(Math.abs(d),1100*dt)}
+ S.cx=Math.max(45,Math.min(755,S.cx));
+}
 </script>
 </body>
 </html>
