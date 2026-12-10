@@ -57,6 +57,32 @@ function spawn(){
  S.tiles.push({x:100*(1+Math.floor(Math.random()*7)),y:TOP,note,disc});
 }
 function pts(dy){return dy<14?['PERFECT',300]:dy<26?['GOOD',200]:['OK',100]}
+function doCatch(){
+ if(S.state!=='play')return;
+ let best=null,bd=1e9;
+ for(const t of S.tiles){const dx=Math.abs(t.x-S.cx),dy=Math.abs(t.y-HY);if(dx<68&&dy<38){const d=dx*0.3+dy;if(d<bd){bd=d;best=t}}}
+ if(!best){S.combo=0;floater(S.cx,HY-30,'whiff','#8899aa');return}
+ S.tiles.splice(S.tiles.indexOf(best),1);
+ if(best.disc){S.hearts--;S.combo=0;S.tray=[];S.shake=0.3;S.flash=0.3;puff(best.x,HY,'#ff4040',16);floater(best.x,HY-30,'DISCORD!','#ff6a5a');tone(90,0.35,'sawtooth',0.2);checkLose();return}
+ const [q,p]=pts(Math.abs(best.y-HY));
+ S.combo++;
+ const gain=p*(1+Math.min(4,Math.floor(S.combo/5)));
+ S.score+=gain;
+ S.tray.push(best.note);tone(FREQ[best.note],0.3);
+ puff(best.x,HY,COL[best.note],8);floater(best.x,HY-30,q+' +'+gain,'#fff');
+ if(S.tray.length===2){
+  const tg=[...L.mel[S.slot]].sort().join(),tr=[...S.tray].sort().join();
+  if(tg===tr){
+   S.score+=500*(1+Math.floor(S.combo/5));
+   S.tray.forEach(n=>tone(FREQ[n],0.6,'triangle',0.18));
+   puff(400,60,'#ffe66a',24);floater(400,120,'HARMONY!','#ffe66a');
+   S.slot++;S.tray=[];
+   if(S.slot>=L.mel.length)S.state=S.i===levels.length-1?'win':'clear';
+  }else{
+   S.hearts--;S.combo=0;S.tray=[];S.shake=0.25;S.flash=0.25;floater(S.cx,HY-60,'WRONG PAIR','#ff6a5a');tone(110,0.35,'sawtooth',0.2);checkLose();
+  }
+ }
+}
 </script>
 </body>
 </html>
