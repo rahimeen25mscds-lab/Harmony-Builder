@@ -39,6 +39,11 @@ function tone(f,d=0.3,type='sine',v=0.15){
  gn.gain.setValueAtTime(v,AC.currentTime);gn.gain.exponentialRampToValueAtTime(0.001,AC.currentTime+d);
  o.connect(gn);gn.connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}
 }
+function start(i,state){
+ L=levels[i];
+ S={i,t:0,clk:0,state:state||'intro',score:0,combo:0,hearts:L.hearts,slot:0,tray:[],tiles:[],
+  shelves:L.shelves.map(s=>({...s})),cx:400,tx:null,keys:{},spawn:0,parts:[],fl:[],shake:0,flash:0,msg:''};
+}
 </script>
 </body>
 </html>
