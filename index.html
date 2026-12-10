@@ -46,6 +46,16 @@ function start(i,state){
 }
 function floater(x,y,t,col){S.fl.push({x,y,t,col,life:0.9})}
 function puff(x,y,col,n=10){for(let k=0;k<n;k++)S.parts.push({x,y,vx:(Math.random()-.5)*220,vy:(Math.random()-.5)*220,life:0.6,col})}
+function spawn(){
+ const need=L.mel[S.slot].filter(n=>{const j=S.tray.indexOf(n);return j<0||S.tray.filter(q=>q===n).length<L.mel[S.slot].filter(q=>q===n).length});
+ const nextN=L.mel[Math.min(S.slot+1,L.mel.length-1)];
+ let note,disc=false;const r=Math.random();
+ if(r<L.disc)disc=true;
+ else if(r<0.55&&need.length)note=need[Math.floor(Math.random()*need.length)];
+ else if(r<0.72)note=nextN[Math.floor(Math.random()*2)];
+ else note=NOTES[Math.floor(Math.random()*7)];
+ S.tiles.push({x:100*(1+Math.floor(Math.random()*7)),y:TOP,note,disc});
+}
 </script>
 </body>
 </html>
