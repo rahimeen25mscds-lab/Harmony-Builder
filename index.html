@@ -133,6 +133,16 @@ function draw(){
   g.fillStyle=t.disc?'#ff4040':'#1a1a2a';g.font='bold 26px Georgia';
   g.fillText(t.disc?'\u2715':t.note,t.x,t.y+9);
  }
+ g.
+ // catcher
+ g.fillStyle='#e9f0ff';rr(S.cx-45,HY+8,90,22,8);g.fill();
+ g.strokeStyle='#7aa0ff';g.lineWidth=2;g.beginPath();g.moveTo(S.cx-45,HY);g.lineTo(S.cx-45,HY+8);g.moveTo(S.cx+45,HY);g.lineTo(S.cx+45,HY+8);g.stroke();
+ // particles
+ for(const p of S.parts){g.globalAlpha=Math.max(0,p.life/0.6);g.fillStyle=p.col;g.fillRect(p.x-3,p.y-3,6,6)}
+ g.globalAlpha=1;
+ g.font='bold 14px Georgia';
+ for(const f of S.fl){g.globalAlpha=Math.max(0,f.life);g.fillStyle=f.col;g.fillText(f.t,f.x,f.y)}
+ g.globalAlpha=1;
  g.restore();
 }
 </script>
