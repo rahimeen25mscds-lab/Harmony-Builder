@@ -100,6 +100,16 @@ function update(dt){
  if(k.d||k.arrowright){S.cx+=520*dt;S.tx=null}
  if(S.tx!==null){const d=S.tx-S.cx;S.cx+=Math.sign(d)*Math.min(Math.abs(d),1100*dt)}
  S.cx=Math.max(45,Math.min(755,S.cx));
+
+ for(const s of S.shelves){s.x+=s.v*dt;if(s.x<0){s.x=0;s.v=Math.abs(s.v)}if(s.x+s.w>W){s.x=W-s.w;s.v=-Math.abs(s.v)}}
+ for(const t of S.tiles){
+  t.y+=v*dt;
+  for(const s of S.shelves){
+   if(t.x+28>s.x&&t.x-28<s.x+s.w&&t.y+28>s.y&&t.y-28<s.y+14){t.dead=true;puff(t.x,s.y,t.disc?'#ff4040':COL[t.note],10)}
+  }
+ }
+ S.tiles=S.tiles.filter(t=>!t.dead&&t.y<HY+60);
+ if(L.limit&&S.t>=L.limit){S.state='lose';S.msg='The countdown hit zero before the melody was done.'}
 }
 </script>
 </body>
